@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Saffy 🪷💍💗</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #ffe6f2, #ffffff);
+    font-family: Georgia, serif;
+}
+
+/* Intro screen */
+.intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #ffe6f2, #ffffff);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.intro-text {
+    color: #ff66a3;
+    font-size: 22px;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Lotus */
+.lotus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 70px;
+}
+
+/* Bloom animation */
+.bloom {
+    animation: bloom 2.5s ease forwards;
+}
+
+@keyframes bloom {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    60% { transform: translate(-50%, -50%) scale(1.3); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Paper */
+.paper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(0);
+    width: 85%;
+    max-width: 600px;
+    padding: 30px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    border: 2px solid #a8d0ff;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(168,208,255,0.3);
+    transform-origin: top;
+}
+
+/* Unfold animation */
+.unfold {
+    animation: unfold 2s ease forwards;
+    animation-delay: 2.5s;
+}
+
+@keyframes unfold {
+    from { transform: translate(-50%, -50%) scaleY(0); }
+    to { transform: translate(-50%, -50%) scaleY(1); }
+}
+
+/* Text */
+.paper h1 {
+    color: #ff66a3;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+/* Floating emojis */
+.floating {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tap screen -->
+<div class="intro" onclick="startExperience()">
+    <div class="intro-text">
+        Tap to open 🪷💗
+    </div>
+</div>
+
+<!-- Content -->
+<div class="lotus" id="lotus">🪷</div>
+
+<div class="paper" id="paper">
+<h1>
+Dear Saffy,
+
+We have been friends for years now,
+and through all these years, I’ve cherished our friendship beyond words.
+You were not only a friend to me, but a sister as well—
+someone who gives me advice,
+someone I tell and rant about my day and everything in between,
+and you do the same with me.
+
+And the fact that we live countries apart sucks so much,
+which is why I prepared this gift for you.
+I hope you cherish it as much as I do.
+
+They say love blooms in ways never expected,
+and that led you to where you are now.
+Married. 💍
+
+I pray you live in peace and understanding,
+for there is nothing more beautiful than that.
+I pray you build a beautiful home, a beautiful family,
+and share the rest of your life together.
+Take your time to build your forever,
+till death do you part.
+
+Some love stories deserve to be held gently, always.
+
+I hope our friendship never flies away,
+never fades,
+nor disappears into thin air.
+Thank you for giving me a friendship I never had,
+and for making me feel safe around you.
+Words can never fully explain how much I value you
+as my best friend.
+
+With sincerity and admiration,
+Hamida 🪷💗
+</h1>
+</div>
+
+<script>
+function startExperience() {
+    document.querySelector(".intro").style.display = "none";
+
+    document.getElementById("lotus").classList.add("bloom");
+    document.getElementById("paper").classList.add("unfold");
+}
+
+/* Floating emojis */
+const emojis = ["🥹","🪷","💍","🫂","💐","💗","🖇️"];
+
+function createEmoji() {
+    const el = document.createElement("div");
+    el.classList.add("floating");
+    el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (6 + Math.random() * 5) + "s";
+    el.style.fontSize = (18 + Math.random() * 18) + "px";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 11000);
+}
+
+setInterval(createEmoji, 500);
+</script>
+
+</body>
+</html>
